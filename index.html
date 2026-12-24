@@ -858,6 +858,15 @@ body::after{background:radial-gradient(30vmax 24vmax at 82% 72%,rgba(185,106,91,
 footer p{font-size:13.5px;font-weight:700;line-height:1.75}
 @media(max-width:380px){.svc-sec>h2{font-size:28px}.pkg h3{font-size:21px}.pkg .price b{font-size:24px}.tabs button{font-size:12.5px}.rev-more .tx b{font-size:15.5px}}
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+
+/* ===== v39: clearly visible live salon background ===== */
+body{background:linear-gradient(180deg,#FDF3EC,#FBF0E9 45%,#F9EDE4)}
+body::before{background:radial-gradient(44vmax 36vmax at 8% 4%,rgba(240,183,168,.95),transparent 66%),radial-gradient(40vmax 32vmax at 94% 18%,rgba(232,196,150,.85),transparent 68%),radial-gradient(48vmax 38vmax at 50% 92%,rgba(226,164,148,.75),transparent 70%);animation:bgDriftA 18s ease-in-out infinite alternate}
+body::after{background:radial-gradient(32vmax 26vmax at 86% 68%,rgba(185,106,91,.38),transparent 68%),radial-gradient(28vmax 24vmax at 4% 56%,rgba(201,151,63,.34),transparent 68%),radial-gradient(24vmax 20vmax at 55% 38%,rgba(246,211,201,.55),transparent 70%);animation:bgDriftB 22s ease-in-out infinite alternate}
+@keyframes bgDriftA{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,3%,0) scale(1.08)}}
+@keyframes bgDriftB{from{transform:translate3d(3%,2%,0) scale(1.06)}to{transform:translate3d(-3%,-3%,0) scale(1)}}
+.hero.simple{background:linear-gradient(180deg,rgba(253,243,236,.35),rgba(251,240,233,0))}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
 </style>
 </head>
 <body>
