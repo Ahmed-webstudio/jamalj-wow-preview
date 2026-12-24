@@ -993,6 +993,27 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .bar .sel-txt b{display:inline!important}
 .bar .sel-txt span{display:inline!important;margin-inline-start:6px!important}
 @media(max-width:380px){.bar .cta{padding-inline:12px!important;font-size:13.5px!important}.bar .sel-txt b{font-size:13.5px!important}}
+</style><style>/* v47 screenshot overflow + check/plus */
+html,body{overflow-x:clip!important;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+.social.bottom{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;width:100%}
+.social.bottom a{min-width:0;width:100%;padding:0 6px!important;gap:5px;font-size:13px!important;white-space:nowrap;overflow:hidden}
+.social.bottom svg{width:16px;height:16px;flex:none}
+.bar{width:min(430px,calc(100vw - 24px))!important;gap:10px!important;padding:9px 10px!important}
+.bar .sel-txt{flex:1 1 auto!important;min-width:0!important}
+.bar .cta.wa{flex:0 0 auto!important;padding:11px 12px!important;font-size:13.5px!important;gap:6px!important;white-space:nowrap}
+.row.pick{width:100%;max-width:100%;display:flex;align-items:center;gap:10px;padding-inline-start:40px!important;padding-inline-end:6px!important;overflow:hidden}
+.row .t{flex:1 1 auto;min-width:0}
+.row h3,.row p{overflow-wrap:break-word}
+.row .p{flex:0 0 auto;min-width:0}
+.row.pick::before{content:""!important;width:24px;height:24px;inset-inline-start:8px;background:linear-gradient(var(--rose-d),var(--rose-d)) center/10px 2px no-repeat,linear-gradient(var(--rose-d),var(--rose-d)) center/2px 10px no-repeat,#FFFDF9}
+.row.pick.auto-free::before{opacity:0!important}
+.pick .check{width:24px;height:24px;background:var(--wine)!important;border:1.5px solid #F3CD7E;box-shadow:none!important}
+.pick .check svg{width:13px;height:13px;display:block}
+.pick .check svg path{stroke:#F3CD7E!important;stroke-width:2.8!important}
+.pkg .check{background:#F3CD7E!important;border-color:rgba(255,248,241,.65)}
+.pkg .check svg path{stroke:var(--wine)!important}
+@media(max-width:380px){.social.bottom a{font-size:12px!important}.bar{gap:8px!important}.bar .cta.wa{padding-inline:10px!important;font-size:13px!important}.row h3{font-size:15px}}
 </style></head>
 <body>
 
