@@ -630,12 +630,22 @@ body{padding-bottom:0}
 .rev-inner .rev-card{direction:rtl}
 .rev-inner.anim{transition:transform .58s cubic-bezier(.22,1,.36,1)}
 @media (prefers-reduced-motion:reduce){.rev-inner.anim{transition:none}}
+
+/* ===== v27: Behance editorial layer (approved 1/2/5; hours+durations unverified, omitted) ===== */
+.hero-ghost{position:absolute;z-index:0;top:46px;left:50%;transform:translateX(-50%) rotate(-4deg);font-family:'Bodoni Moda',serif;font-style:italic;font-weight:700;font-size:clamp(158px,50vw,238px);line-height:.9;letter-spacing:-.04em;color:rgba(185,106,91,.075);-webkit-text-stroke:1px rgba(185,106,91,.10);white-space:nowrap;pointer-events:none;user-select:none}
+.hero.simple h1,.hero.simple .hero-line,.hero.simple .slides,.hero.simple .cta{position:relative;z-index:1}
+.svc-no{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:700;font-variant-numeric:lining-nums;color:var(--rose);direction:ltr;unicode-bidi:isolate}
+.pkg .svc-no{display:block;font-size:15px;line-height:1;margin-bottom:9px;opacity:.82}
+.row .svc-no{flex:none;width:31px;text-align:center;font-size:16px;line-height:1;padding-inline-end:11px;border-inline-end:1px solid var(--line);transition:opacity .2s}
+.row.sel .svc-no{opacity:0}
+@media(max-width:380px){.row{gap:10px}.row .svc-no{width:27px;padding-inline-end:8px;font-size:15px}}
 </style>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
 
 <header class="hero simple">
+  <div class="hero-ghost" dir="ltr" aria-hidden="true">Wow</div>
   <h1 class="rise d1">جمالج <span class="wow" dir="ltr">Wow!</span></h1>
   <p class="hero-line rise d2">صالون نسائي — السيدية، بغداد</p>
   <div class="slides" id="slides">
@@ -667,7 +677,7 @@ body{padding-bottom:0}
   </div>
 
   <div class="group" data-cat="bridal">
-    <button class="pkg pick reveal" data-name="حنة + عرس مع البدلات" data-price="500 ألف دينار">
+    <button class="pkg pick reveal" data-name="حنة + عرس مع البدلات" data-price="500 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">01</span>
       <span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span class="badge">الباقة الأكمل</span>
       <h3>حنة + عرس<small>مع البدلات</small></h3>
@@ -679,18 +689,18 @@ body{padding-bottom:0}
         <li>حمام مغربي هدية للعروس</li>
       </ul>
     </button>
-    <button class="pkg pick reveal" data-name="حنة + عرس بدون بدلات" data-price="250 ألف دينار">
+    <button class="pkg pick reveal" data-name="حنة + عرس بدون بدلات" data-price="250 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">02</span>
       <span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <h3>حنة + عرس<small>بدون بدلات</small></h3>
       <div class="price"><b>250</b><span>ألف دينار</span></div>
       <ul><li>طلة الحنة وطلة العرس كاملة بالمكياج والتسريحة</li></ul>
     </button>
-    <button class="pkg pick reveal" data-name="العرس فقط" data-price="125 – 250 ألف دينار">
+    <button class="pkg pick reveal" data-name="العرس فقط" data-price="125 – 250 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">03</span>
       <span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <h3>العرس فقط<small>مع البدلة 250 — بدون بدلة 125</small></h3>
       <div class="price"><b dir="ltr">125–250</b><span>ألف دينار</span></div>
     </button>
-    <button class="pkg pick reveal" data-name="المهر والخطوبة مع البدلة" data-price="200 ألف دينار">
+    <button class="pkg pick reveal" data-name="المهر والخطوبة مع البدلة" data-price="200 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">04</span>
       <span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <h3>المهر والخطوبة<small>طلة مهر كاملة ويا البدلة</small></h3>
       <div class="price"><b>200</b><span>ألف دينار</span></div>
@@ -701,40 +711,40 @@ body{padding-bottom:0}
     <div class="chapter" style="margin-top:44px"><span class="no">03</span><span class="rule"></span><span>للمرافقات والمعزومات</span></div>
     <h2 style="font-size:clamp(32px,9vw,44px)">مكياج وتسريحات المناسبات</h2>
     <p class="lead">حتى رفيقاتج يطلعن بأحلى طلة وياچ.</p>
-    <button class="row pick reveal" data-name="مكياج WOW" data-price="30 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>مكياج WOW</h3></span><span class="p"><b>30</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="مكياج بسيط" data-price="25 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>مكياج بسيط</h3></span><span class="p"><b>25</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="مكياج + رموش + تسريحة" data-price="50 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>مكياج + رموش + تسريحة</h3></span><span class="p"><b>50</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="تسريحة نص رفعة" data-price="25 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تسريحة نص رفعة</h3></span><span class="p"><b>25</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="تسريحة رفعة كاملة" data-price="35 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تسريحة رفعة كاملة</h3></span><span class="p"><b>35</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="شسوار" data-price="15 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>شسوار</h3></span><span class="p"><b>15</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="تسريحة أطفال" data-price="15 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تسريحة أطفال</h3></span><span class="p"><b>15</b><span>ألف</span></span></button>
+    <button class="row pick reveal" data-name="مكياج WOW" data-price="30 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">05</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>مكياج WOW</h3></span><span class="p"><b>30</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="مكياج بسيط" data-price="25 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">06</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>مكياج بسيط</h3></span><span class="p"><b>25</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="مكياج + رموش + تسريحة" data-price="50 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">07</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>مكياج + رموش + تسريحة</h3></span><span class="p"><b>50</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="تسريحة نص رفعة" data-price="25 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">08</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تسريحة نص رفعة</h3></span><span class="p"><b>25</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="تسريحة رفعة كاملة" data-price="35 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">09</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تسريحة رفعة كاملة</h3></span><span class="p"><b>35</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="شسوار" data-price="15 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">10</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>شسوار</h3></span><span class="p"><b>15</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="تسريحة أطفال" data-price="15 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">11</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تسريحة أطفال</h3></span><span class="p"><b>15</b><span>ألف</span></span></button>
   </div>
 
   <div class="group" data-cat="hair">
     <div class="chapter" style="margin-top:44px"><span class="no">04</span><span class="rule"></span><span>الشعر</span></div>
     <h2 style="font-size:clamp(32px,9vw,44px)">صبغ وتخصيل بأسعار واضحة</h2>
     <p class="lead">السعر حسب طول شعرج، وضيافة كاملة ويا موعدج.</p>
-    <button class="row pick reveal" data-name="صبغ جذر" data-price="10 آلاف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>صبغ جذر</h3></span><span class="p"><b>10</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="صبغ شعر قصير" data-price="25 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>صبغ شعر قصير</h3></span><span class="p"><b>25</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="صبغ شعر متوسط" data-price="35 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>صبغ شعر متوسط</h3></span><span class="p"><b>35</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="صبغ شعر طويل" data-price="40 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>صبغ شعر طويل</h3></span><span class="p"><b>40</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="تخصيل قصير" data-price="40 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تخصيل قصير</h3></span><span class="p"><b>40</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="تخصيل متوسط" data-price="50 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تخصيل متوسط</h3></span><span class="p"><b>50</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="تخصيل طويل" data-price="60 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تخصيل طويل</h3></span><span class="p"><b>60</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="قص شعر" data-price="5 – 10 آلاف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>قص شعر</h3></span><span class="p"><b dir="ltr">5–10</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="شسوار ويا الصبغة أو التخصيل" data-price="مجاني"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>شسوار ويا الصبغة أو التخصيل</h3></span><span class="p"><b class="free">مجاني</b></span></button>
+    <button class="row pick reveal" data-name="صبغ جذر" data-price="10 آلاف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">12</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>صبغ جذر</h3></span><span class="p"><b>10</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="صبغ شعر قصير" data-price="25 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">13</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>صبغ شعر قصير</h3></span><span class="p"><b>25</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="صبغ شعر متوسط" data-price="35 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">14</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>صبغ شعر متوسط</h3></span><span class="p"><b>35</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="صبغ شعر طويل" data-price="40 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">15</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>صبغ شعر طويل</h3></span><span class="p"><b>40</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="تخصيل قصير" data-price="40 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">16</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تخصيل قصير</h3></span><span class="p"><b>40</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="تخصيل متوسط" data-price="50 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">17</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تخصيل متوسط</h3></span><span class="p"><b>50</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="تخصيل طويل" data-price="60 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">18</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تخصيل طويل</h3></span><span class="p"><b>60</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="قص شعر" data-price="5 – 10 آلاف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">19</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>قص شعر</h3></span><span class="p"><b dir="ltr">5–10</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="شسوار ويا الصبغة أو التخصيل" data-price="مجاني"><span class="svc-no" dir="ltr" aria-hidden="true">20</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>شسوار ويا الصبغة أو التخصيل</h3></span><span class="p"><b class="free">مجاني</b></span></button>
   </div>
 
   <div class="group" data-cat="nails">
     <div class="chapter" style="margin-top:44px"><span class="no">05</span><span class="rule"></span><span>الأظافر والتاتو</span></div>
     <h2 style="font-size:clamp(32px,9vw,44px)">ديزاين يعجبج، بسعر واحد</h2>
     <p class="lead">اختاري الديزاين ودزيلنا صورته عالواتساب ونرتب لج الموعد.</p>
-    <button class="row pick reveal" data-name="جل أكستينشن + جلش + ديزاين" data-price="25 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>جل أكستينشن + جلش + ديزاين</h3></span><span class="p"><b>25</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="جلش" data-price="10 آلاف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>جلش</h3></span><span class="p"><b>10</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="سترونك" data-price="15 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>سترونك</h3></span><span class="p"><b>15</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="بدكير / منكير / إزالة" data-price="5 آلاف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>بدكير / منكير / إزالة</h3></span><span class="p"><b>5</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="صبغ أظافر عادي" data-price="ألفين دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>صبغ أظافر عادي</h3></span><span class="p"><b>2</b><span>ألف</span></span></button>
-<button class="row pick reveal" data-name="تاتو — مايكرو، فايبروز، 6D" data-price="25 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تاتو — مايكرو، فايبروز، 6D</h3></span><span class="p"><b>25</b><span>ألف</span></span></button>
+    <button class="row pick reveal" data-name="جل أكستينشن + جلش + ديزاين" data-price="25 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">21</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>جل أكستينشن + جلش + ديزاين</h3></span><span class="p"><b>25</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="جلش" data-price="10 آلاف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">22</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>جلش</h3></span><span class="p"><b>10</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="سترونك" data-price="15 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">23</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>سترونك</h3></span><span class="p"><b>15</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="بدكير / منكير / إزالة" data-price="5 آلاف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">24</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>بدكير / منكير / إزالة</h3></span><span class="p"><b>5</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="صبغ أظافر عادي" data-price="ألفين دينار"><span class="svc-no" dir="ltr" aria-hidden="true">25</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>صبغ أظافر عادي</h3></span><span class="p"><b>2</b><span>ألف</span></span></button>
+<button class="row pick reveal" data-name="تاتو — مايكرو، فايبروز، 6D" data-price="25 ألف دينار"><span class="svc-no" dir="ltr" aria-hidden="true">26</span><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تاتو — مايكرو، فايبروز، 6D</h3></span><span class="p"><b>25</b><span>ألف</span></span></button>
   </div>
 </section>
 
