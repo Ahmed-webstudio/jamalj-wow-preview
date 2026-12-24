@@ -936,8 +936,27 @@ footer{padding-top:24px}
 footer p{font-weight:600;text-align:center}
 .tabs-wrap{background:#FBF6F0;backdrop-filter:none;-webkit-backdrop-filter:none}
 .pkg .check{top:auto;bottom:12px;inset-inline-start:auto;inset-inline-end:12px}
+
+/* ===== v42: all full packages = burgundy block like حنة + عرس 500 ===== */
+.pkg{background:var(--wine);border:0;border-bottom:0;border-radius:18px;padding:20px;margin:0 0 12px;box-shadow:none}
+.pkg h3{color:#FFF8F1}
+.pkg h3 small{color:#EFD9D0}
+.pkg .price b{color:#F3CD7E}
+.pkg .price span{color:#EFD9D0}
+.pkg ul{border-top:1px solid rgba(255,248,241,.22);color:#FBEFEA}
+.pkg ul li::before{background:#F3CD7E}
+.pkg .check{background:#F3CD7E}
+.pkg.pick.sel{background:#6B3448;box-shadow:inset 0 0 0 1.5px #F3CD7E}
 </style>
-</head>
+<style>/* v42 all packages burgundy like henna+wedding */
+.pkg{background:var(--wine)!important;border:0!important;border-radius:18px!important;padding:20px!important;margin:0 0 12px!important;box-shadow:none!important}
+.pkg h3{color:#FFF8F1!important}.pkg h3 small{color:#EFD9D0!important}
+.pkg .badge{background:transparent!important;border:1px solid rgba(243,205,126,.65)!important;color:#F3CD7E!important}
+.pkg .price b{color:#F3CD7E!important}.pkg .price span{color:#EFD9D0!important}
+.pkg ul{border-top:1px solid rgba(255,248,241,.22)!important;color:#FBEFEA!important}
+.pkg ul li::before{background:#F3CD7E!important}
+.pkg.sel{outline:2px solid #F3CD7E;outline-offset:-2px}
+</style></head>
 <body>
 
 <header class="hero simple">
