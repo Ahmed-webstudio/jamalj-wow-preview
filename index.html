@@ -965,7 +965,19 @@ footer p{font-weight:600;text-align:center}
 .bar .cta.wa .wa-ic{width:21px;height:21px}.bar .cta.wa .wa-ic svg{width:14px;height:14px}
 .cta.wa:active{transform:scale(.98)}
 @media(max-width:380px){.hero.simple .cta.wa{width:68%}.bar .cta.wa{padding-inline:12px;font-size:13.5px}}
-</style><style>/* v44: hero booking button deleted, services pulled up */.hero.simple{padding-bottom:4px}.hero.simple .cta{display:none!important}.svc-sec{padding-top:18px}</style></head>
+</style><style>/* v44: hero booking button deleted, services pulled up */.hero.simple{padding-bottom:4px}.hero.simple .cta{display:none!important}.svc-sec{padding-top:18px}</style><style>/* v45 sticky: separate top chevron, centered calm bar */
+.bar{left:50%!important;right:auto!important;inset-inline:auto!important;width:min(430px,calc(100% - 28px))!important;margin:0!important;transform:translate(-50%,180%)!important;display:flex!important;align-items:center!important;gap:14px!important;padding:10px 12px!important;border-radius:20px!important;background:rgba(255,253,249,.97)!important;border:1px solid var(--line)!important;box-shadow:0 10px 30px rgba(92,42,58,.12)!important;backdrop-filter:none!important}
+.bar.show{transform:translate(-50%,0)!important}
+.bar .sel-txt{flex:1!important;min-width:0!important;text-align:right!important;line-height:1.45!important}
+.bar .sel-txt b{display:block!important;font-size:14.5px!important;font-weight:800!important;color:var(--wine)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.bar .sel-txt span{display:block!important;margin:0!important;font-size:12.5px!important;font-weight:600!important;color:var(--mut)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.bar .cta{flex:none!important;background:var(--wine)!important;color:#FFF8F1!important;border-radius:14px!important;padding:13px 18px!important;font-size:15px!important;font-weight:800!important;box-shadow:none!important}
+#topBtn{position:fixed!important;z-index:61!important;inset-inline-start:16px!important;bottom:calc(98px + env(safe-area-inset-bottom))!important;width:44px!important;height:44px!important;border-radius:50%!important;background:#FFFDF9!important;border:1px solid var(--line)!important;box-shadow:0 8px 22px rgba(92,42,58,.13)!important;display:grid!important;place-items:center!important;opacity:0!important;pointer-events:none!important;transform:translateY(8px)!important;transition:opacity .3s ease,transform .3s ease!important}
+#topBtn svg{width:21px!important;height:21px!important}
+#topBtn svg path{stroke:var(--wine)!important}
+body:has(.bar.show) #topBtn{opacity:1!important;pointer-events:auto!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){#topBtn{transition:none!important}}
+</style></head>
 <body>
 
 <header class="hero simple">
@@ -1105,8 +1117,9 @@ footer p{font-weight:600;text-align:center}
   <p>جمالج واو — صالون نسائي بالسيدية من 2023</p>
 </footer>
 
-<div class="bar" id="bar">
-  <button id="topBtn" aria-label="رجوع للأعلى"><svg viewBox="0 0 24 24" fill="none"><path d="M5 15l7-7 7 7" stroke="#170a20" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button id="topBtn" aria-label="رجوع للأعلى"><svg viewBox="0 0 24 24" fill="none"><path d="M5 15l7-7 7 7" stroke="#170a20" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <div class="bar" id="bar">
+  
   <div class="sel-txt"><b id="selName">اختاري خدمة</b><span id="selPrice">أو احجزي مباشرة</span></div>
   <a class="cta wa" href="#" target="_blank" rel="noopener" aria-label="احجزي بالواتساب"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.2a8.6 8.6 0 0 0-7.4 13L3.4 20.6l4.5-1.2A8.6 8.6 0 1 0 12 3.2Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.1 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .5 0 .6.5l.3 1.2c0 .2 0 .4-.2.6l-.5.6c.6 1.1 1.5 2 2.7 2.6l.6-.6c.2-.2.4-.2.6-.1l1.2.5c.4.2.4.4.4.6-.1.9-.8 1.5-1.7 1.4-3-.4-5.8-3.1-6.3-6.1-.1-.6.2-1.2.9-1.7Z" fill="#fff"/></svg></span><span>احجزي بالواتساب</span></a>
 </div>
