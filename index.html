@@ -808,6 +808,56 @@ footer p{margin-top:12px;line-height:1.75}
 .scroll-progress i{background:linear-gradient(90deg,rgba(176,137,104,.75),rgba(185,106,91,.75),rgba(92,42,58,.8))}
 .visit{background:linear-gradient(150deg,#744052,var(--wine));box-shadow:0 14px 34px rgba(92,42,58,.12)}
 .rev-more .ig{box-shadow:0 6px 14px rgba(92,42,58,.16)}
+
+/* ===== v38: Wow baseline on kashida, live salon background, professional type scale ===== */
+/* Measured from Ahmed screenshot: Wow bottom was ~0.5em above kashida.
+   Kashida sits ~1.12em from lockup top; Wow glyph bottom now ~1.02em => ~6-8px gap. */
+.hero.simple h1.logo-lockup{padding-top:.5em;line-height:1.15;overflow:visible}
+.hero.simple h1.logo-lockup .logo-wow{left:35.5%;top:.44em;z-index:5;line-height:1.1;padding:0 .02em;overflow:visible;pointer-events:none}
+/* live, eye-comfortable salon atmosphere: soft blush / rose / gold light drifting slowly */
+body{background:#FBF6F0}
+body::before,body::after{content:"";position:fixed;inset:-14vmax;z-index:0;pointer-events:none;will-change:transform}
+body::before{background:radial-gradient(42vmax 34vmax at 12% 8%,rgba(246,211,201,.75),transparent 68%),radial-gradient(38vmax 30vmax at 88% 22%,rgba(239,217,208,.65),transparent 70%),radial-gradient(46vmax 36vmax at 50% 88%,rgba(243,205,126,.28),transparent 72%);animation:bgDriftA 24s ease-in-out infinite alternate}
+body::after{background:radial-gradient(30vmax 24vmax at 82% 72%,rgba(185,106,91,.16),transparent 70%),radial-gradient(26vmax 22vmax at 8% 58%,rgba(176,137,104,.18),transparent 70%);animation:bgDriftB 30s ease-in-out infinite alternate}
+@keyframes bgDriftA{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+@keyframes bgDriftB{from{transform:translate3d(2%,1%,0) scale(1.04)}to{transform:translate3d(-2%,-2%,0) scale(1)}}
+.hero.simple,section,footer{position:relative;z-index:1}
+.hero.simple{background:linear-gradient(180deg,rgba(254,251,247,.55),rgba(251,246,240,0))}
+/* professional Cairo hierarchy by position */
+.hero-line{font-size:14.5px;font-weight:700;line-height:1.7}
+.chapter>span:last-child{font-size:12px;font-weight:800;line-height:1.6}
+.svc-sec>h2{font-size:clamp(29px,8.2vw,38px);font-weight:900;line-height:1.35}
+.group h2{font-size:clamp(24px,7vw,31px)!important;font-weight:900;line-height:1.4}
+.reviews h2,.owner h2{font-size:clamp(26px,7.4vw,33px);font-weight:900;line-height:1.4}
+.lead{font-size:14.5px;font-weight:600;line-height:1.8}
+.hint{font-size:13px;font-weight:600;line-height:1.75}
+.tabs button{font-size:13px;font-weight:800;line-height:1.5}
+.pkg .badge{font-size:11.5px;font-weight:800;line-height:1.6}
+.pkg h3{font-size:22px;font-weight:900;line-height:1.45}
+.pkg h3 small{font-size:14.5px;font-weight:700;line-height:1.65}
+.pkg ul{font-size:14.5px;font-weight:500;line-height:1.8}
+.pkg .price b{font-size:25px;line-height:1.15}
+.pkg .price span{font-size:13px;font-weight:800}
+.row h3{font-size:16px;font-weight:800;line-height:1.55}
+.row p{font-size:13.5px;font-weight:500;line-height:1.7}
+.row .p b{font-size:19px;line-height:1.15}
+.row .p span{font-size:11.5px;font-weight:800}
+.hero.simple .cta{font-size:16px;font-weight:900;line-height:1.5}
+.rev-more .tx b{font-size:16.5px;font-weight:900;line-height:1.65}
+.owner p{font-size:15px;font-weight:500;line-height:1.85}
+.doctor figcaption b{font-size:16px;font-weight:900}
+.doctor figcaption span{font-size:12.5px;font-weight:700}
+.visit h3{font-size:21px;font-weight:900;line-height:1.5}
+.v-row small{font-size:12px;font-weight:800;line-height:1.6}
+.v-row p{font-size:14.5px;font-weight:500;line-height:1.8}
+.v-row a.tel,.visit .num{font-size:16px;font-weight:800}
+.social.bottom a{font-size:14.5px;font-weight:800;line-height:1.5}
+.bar .sel-txt{font-size:12.5px;font-weight:600;line-height:1.5}
+.bar .sel-txt b{font-size:14.5px;font-weight:900;line-height:1.45}
+.bar .cta{font-size:15px;font-weight:900}
+footer p{font-size:13.5px;font-weight:700;line-height:1.75}
+@media(max-width:380px){.svc-sec>h2{font-size:28px}.pkg h3{font-size:21px}.pkg .price b{font-size:24px}.tabs button{font-size:12.5px}.rev-more .tx b{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
 </style>
 </head>
 <body>
