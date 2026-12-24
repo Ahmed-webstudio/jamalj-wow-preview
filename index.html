@@ -574,6 +574,19 @@ body{padding-bottom:0}
 .pkg .price b{font-size:25px}
 .row .p b{font-size:19px}
 @media (max-width:380px){.pkg .price b{font-size:23px}.row .p b{font-size:18px}}
+
+/* ===== v23: real customer reviews from Instagram highlight ===== */
+.reviews{margin-top:44px}
+.reviews h2{text-align:center;font-size:clamp(26px,7vw,34px);line-height:1.35;margin-top:12px}
+.rev-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 4px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rev-track::-webkit-scrollbar{display:none}
+.rev-card{flex:0 0 84%;scroll-snap-align:center;background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px 20px;box-shadow:0 14px 34px rgba(92,42,58,.07);display:flex;flex-direction:column}
+.rev-card .qmark{font-family:'Bodoni Moda',serif;font-style:italic;font-size:40px;line-height:.6;color:var(--rose);opacity:.55}
+.rev-card blockquote{margin-top:12px;font-size:15.5px;line-height:1.95;color:#4A2B36;flex:1}
+.rev-card figcaption{margin-top:16px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--rose-d)}
+.rev-card figcaption::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--gold)}
+.rev-src{text-align:center;font-size:12px;color:var(--lilac);margin-top:6px}
+@media (prefers-reduced-motion:reduce){.rev-track{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -678,6 +691,13 @@ body{padding-bottom:0}
 <button class="row pick reveal" data-name="صبغ أظافر عادي" data-price="ألفين دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>صبغ أظافر عادي</h3></span><span class="p"><b>2</b><span>ألف</span></span></button>
 <button class="row pick reveal" data-name="تاتو — مايكرو، فايبروز، 6D" data-price="25 ألف دينار"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#170a20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><h3>تاتو — مايكرو، فايبروز، 6D</h3></span><span class="p"><b>25</b><span>ألف</span></span></button>
   </div>
+</section>
+
+<section class="reviews reveal" id="reviews">
+  <div class="chapter"><span class="rule"></span><span>آراء زبوناتنا</span></div>
+  <h2>كلامهم الجميل يفرحنا</h2>
+  <div class="rev-track"><figure class="rev-card"><span class="qmark">”</span><blockquote>اليوم اشتغلت تسريحه ومكياج يمكم، شغل ولا اروع مكياج ميس يخبل، وتسريحه صراحه ما اعرف اسم الي اشتغلته الي بس مووو طبيعيه جمال وثباتيه. رجعت ولابسه حجاب ولا تحركت، وهي طبعا كالتلي ما راح تتحرك وصددك تسريحه تخبل. شكد حبيتكم وحبيت تعاملكم</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>قبل شهر جان عرسي مكيجتني وكلها مدحت بمكياجي وتسريحتي حتى عيالي وكرايبهم كالو بعد كل عرايسنة يمهم</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>عاشت الايادي شغلكم جان يموت كولها تسئلني وين مسويه ميكب وين مسويه تسريحه شغلكم ولا غلطه</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>قبل كم يوم سويت مكياجي يمكم يعني من صدك حلو ونضيف وتسريحتي هم طبعاً وكلها سئلتني وين سويتي مكياجج</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>اني كلش أشكركم ماتوقعت هيج اطلع بل حنه وبل عرس حيل فرحت من شفت مكياجي هيج حلو ويجنن كلش أشكركم ونشاءالله بكل عرس يمكم اني</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>والله احلى صالون مكياجكم يخبل وما تتاخرون واسعاركم كلش مناسبة</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>حبيبي عاشت ايدكم كلش حلو ومرتب ونظيف الشغل</blockquote><figcaption>زبونة جمالج واو</figcaption></figure></div>
+  <p class="rev-src">من هايلايت الآراء بحسابنا على إنستغرام</p>
 </section>
 
 <section class="owner reveal">
