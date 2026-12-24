@@ -538,7 +538,6 @@ body{font-kerning:normal;text-rendering:optimizeLegibility}
 .pick.sel .check svg path{stroke-dashoffset:0}
 .bar{transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .bar .sel-txt b,.bar .sel-txt span{transition:opacity .2s ease}
-.copy-btn{margin-inline-start:8px;border:1px solid rgba(243,205,126,.45);background:rgba(243,205,126,.12);color:#F3CD7E;font-family:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px;cursor:pointer;vertical-align:middle;transition:transform .16s ease,background .25s ease}
 .copy-btn:active{transform:scale(.95)}
 @media (prefers-reduced-motion:reduce){.group{animation:none}.slides img{transition:none}.reveal{transform:none}}
 
@@ -555,7 +554,6 @@ body{font-kerning:normal;text-rendering:optimizeLegibility}
 /* bigger tap targets */
 .dots button{width:30px;height:30px}
 .tabs button{padding-block:11px}
-.copy-btn{padding:8px 14px;font-size:12.5px}
 #topBtn{width:42px;height:42px}
 .social.bottom a{height:50px}
 /* visible keyboard focus */
@@ -689,7 +687,7 @@ body{padding-bottom:0}
     <h3>زورونا بالسيدية</h3>
     <div class="v-rule"></div>
     <div class="v-row"><span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></span><div><small>العنوان</small><p>بغداد، السيدية، الشارع التجاري، تقاطع شارع 40 — شارع المولدات، مقابل مطعم سان ستي، عمارة الرحمة، الطابق الأول</p></div></div>
-    <div class="v-row"><span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><small>للحجز والاستفسار</small><a class="tel" href="tel:+9647755504580">0775 550 4580</a> <button type="button" id="copyTel" class="copy-btn">نسخ الرقم</button></div></div>
+    <div class="v-row"><span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><small>للحجز والاستفسار</small><a class="tel" href="tel:+9647755504580">0775 550 4580</a></div></div>
   <div class="social bottom">
     <a href="https://www.instagram.com/sal.onwow" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>إنستغرام</a>
     <a href="https://www.google.com/maps/search/?api=1&query=33.256698,44.355272" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg>موقع الصالون</a>
@@ -780,15 +778,6 @@ refresh();
     if(Math.abs(dx)>40){go(dx>0?i+1:i-1);pause()}
   },{passive:true});
   play();
-})();
-/* copy phone */
-(function(){
-  var b=document.getElementById('copyTel');if(!b)return;
-  b.addEventListener('click',function(){
-    function done(){b.textContent='اننسخ الرقم';setTimeout(function(){b.textContent='نسخ الرقم'},2000)}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('07755504580').then(done).catch(done)}
-    else{var t=document.createElement('textarea');t.value='07755504580';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done()}
-  });
 })();
 </script>
 </body>
