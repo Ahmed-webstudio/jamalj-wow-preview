@@ -623,6 +623,13 @@ body{padding-bottom:0}
 .rev-dots button.on i{width:22px;background:linear-gradient(90deg,var(--rose),var(--gold))}
 .rev-count{font-family:'Rubik',sans-serif;font-size:11px;font-weight:700;color:var(--rose-d);font-variant-numeric:tabular-nums;min-width:44px;text-align:left}
 @media (prefers-reduced-motion:reduce){.rev-track{scroll-behavior:auto}.rev-card,.rev-dots button i{transition:none}}
+
+/* ===== v26: reviews seamless loop, transform-only, never scrolls page ===== */
+.rev-track{overflow:hidden;scroll-snap-type:none;cursor:grab;touch-action:pan-y;contain:layout paint}
+.rev-inner{display:flex;gap:12px;padding:22px max(8%,18px) 14px;direction:ltr;will-change:transform}
+.rev-inner .rev-card{direction:rtl}
+.rev-inner.anim{transition:transform .58s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.rev-inner.anim{transition:none}}
 </style>
 </head>
 <body>
@@ -734,8 +741,7 @@ body{padding-bottom:0}
 <section class="reviews reveal" id="reviews">
   <div class="chapter"><span class="rule"></span><span>آراء زبوناتنا</span></div>
   <h2>كلامكم الجميل يفرحنا</h2>
-  <div class="rev-track"><figure class="rev-card"><span class="qmark">”</span><blockquote>اليوم اشتغلت تسريحه ومكياج يمكم، شغل ولا اروع مكياج ميس يخبل، وتسريحه صراحه ما اعرف اسم الي اشتغلته الي بس مووو طبيعيه جمال وثباتيه. رجعت ولابسه حجاب ولا تحركت، وهي طبعا كالتلي ما راح تتحرك وصددك تسريحه تخبل. شكد حبيتكم وحبيت تعاملكم</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>قبل شهر جان عرسي مكيجتني وكلها مدحت بمكياجي وتسريحتي حتى عيالي وكرايبهم كالو بعد كل عرايسنة يمهم</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>عاشت الايادي شغلكم جان يموت كولها تسئلني وين مسويه ميكب وين مسويه تسريحه شغلكم ولا غلطه</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>قبل كم يوم سويت مكياجي يمكم يعني من صدك حلو ونضيف وتسريحتي هم طبعاً وكلها سئلتني وين سويتي مكياجج</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>اني كلش أشكركم ماتوقعت هيج اطلع بل حنه وبل عرس حيل فرحت من شفت مكياجي هيج حلو ويجنن كلش أشكركم ونشاءالله بكل عرس يمكم اني</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>والله احلى صالون مكياجكم يخبل وما تتاخرون واسعاركم كلش مناسبة</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>حبيبي عاشت ايدكم كلش حلو ومرتب ونظيف الشغل</blockquote><figcaption>زبونة جمالج واو</figcaption></figure></div>
-  <div class="rev-nav"><div class="rev-dots" role="tablist" aria-label="آراء الزبونات"></div><span class="rev-count" id="revCount" dir="ltr">01 / 07</span></div>
+  <div class="rev-track"><figure class="rev-card"><span class="qmark">”</span><blockquote>اليوم اشتغلت تسريحه ومكياج يمكم، شغل ولا اروع مكياج ميس يخبل، وتسريحه صراحه ما اعرف اسم الي اشتغلته الي بس مووو طبيعيه جمال وثباتيه. رجعت ولابسه حجاب ولا تحركت، وهي طبعا كالتلي ما راح تتحرك وصددك تسريحه تخبل. شكد حبيتكم وحبيت تعاملكم</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>قبل شهر جان عرسي مكيجتني وكلها مدحت بمكياجي وتسريحتي حتى عيالي وكرايبهم كالو بعد كل عرايسنة يمهم</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>عاشت الايادي شغلكم جان يموت كولها تسئلني وين مسويه ميكب وين مسويه تسريحه شغلكم ولا غلطه</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>قبل كم يوم سويت مكياجي يمكم يعني من صدك حلو ونضيف وتسريحتي هم طبعاً وكلها سئلتني وين سويتي مكياجج</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>اني كلش أشكركم ماتوقعت هيج اطلع بل حنه وبل عرس حيل فرحت من شفت مكياجي هيج حلو ويجنن كلش أشكركم ونشاءالله بكل عرس يمكم اني</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>والله احلى صالون مكياجكم يخبل وما تتاخرون واسعاركم كلش مناسبة</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>حبيبي عاشت ايدكم كلش حلو ومرتب ونظيف الشغل</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>اليوم سويت يمكم مكياج وشعررر شغلكم يخبللل ويني كله سئلت ع المكياج كد ما حلووو يخبل</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>البارحة جنت يمكم بحيث طلعت شخص ثاني، الكل انبهر بمكياجي وتسريحة شعري، التسريحات جانت تموت الي ولبناتي، الف شكر للكوافيرة هنادي والماكيرا شهد</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>حبيت اشكركم على المكياج، الكل تعجبو عليه اني وخواتي، مكياجكم صدك رقم واحد</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>عاشت ايدكم على هل شغل الجميل والنظيف وخصوصا ماكيره هنادي الورده الراقيه الخلوقه، فديته شكد محبوبه وشكرا على ضيافه حياتي وان شاءالله هاي مو اخر مره دايما اجيكم لان كلش حبيتكم</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>شغلهم كلش حلو شفته وجربته وبعد ابد ما اعوفهم شغلهم واخلاقهم يخبلون</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>شغلكم نمبر وان عراق اجيتكم يوم السبت وعندي عرس طلعتوني احلى من العروسه نفسها، الماكيرا ساره عاشت ايدج كلبي ع شغلج اليجنن</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>لا حبيبتي البارحه جنت يمكم الكادر كله محترم والشغل نظيف ان شاء الله مراح تكون اخر زياره</blockquote><figcaption>زبونة جمالج واو</figcaption></figure></div>
   <p class="rev-src">من هايلايت الآراء بحسابنا على إنستغرام</p>
 </section>
 
@@ -871,42 +877,43 @@ refresh();
   new MutationObserver(syncSlide).observe(document.getElementById('slides'),{attributes:true,subtree:true,attributeFilter:['class']});
   syncSlide();
 
-  var track=document.querySelector('.rev-track'),cards=track?Array.from(track.querySelectorAll('.rev-card')):[],dotsBox=document.querySelector('.rev-dots'),count=document.getElementById('revCount');
-  var cur=0,timer=null,pausedUntil=0,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dots=cards.map(function(_,n){
-    var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','رأي '+(n+1));b.innerHTML='<i></i>';
-    b.addEventListener('click',function(){go(n);pause()});dotsBox.appendChild(b);return b;
-  });
-  function paint(){
-    cards.forEach(function(c,n){c.classList.toggle('active',n===cur)});
-    dots.forEach(function(d,n){d.classList.toggle('on',n===cur);d.setAttribute('aria-selected',n===cur?'true':'false')});
-    if(count)count.textContent=('0'+(cur+1)).slice(-2)+' / '+('0'+cards.length).slice(-2);
-  }
-  function go(n){
-    cur=(n+cards.length)%cards.length;
-    var card=cards[cur];
-    card.scrollIntoView({behavior:reduced?'auto':'smooth',inline:'center',block:'nearest'});
-    paint();
-  }
-  function pause(){pausedUntil=Date.now()+9000}
-  function sync(){
-    var mid=track.getBoundingClientRect().left+track.clientWidth/2,best=0,dist=1e9;
-    cards.forEach(function(card,n){var r=card.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<dist){dist=d;best=n}});
-    if(best!==cur){cur=best;paint()}
-  }
-  if(track&&cards.length){
-    var rt=false;
-    track.addEventListener('scroll',function(){if(!rt){rt=true;requestAnimationFrame(function(){sync();rt=false})}},{passive:true});
-    ['touchstart','pointerdown','wheel'].forEach(function(ev){track.addEventListener(ev,pause,{passive:true})});
-    window.addEventListener('resize',function(){go(cur)});
-    paint();
-    if(!reduced){
-      timer=setInterval(function(){
-        var r=track.getBoundingClientRect();
-        if(Date.now()<pausedUntil||document.hidden||r.bottom<0||r.top>window.innerHeight)return;
-        go(cur+1);
-      },4200);
+/* reviews v26: transform loop; container-only, starts only when visible */
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  var track=document.querySelector('.rev-track');
+  if(track){
+    var orig=Array.from(track.querySelectorAll('.rev-card')),N=orig.length;
+    var inner=document.createElement('div');inner.className='rev-inner';
+    var firstClone=orig[0].cloneNode(true),lastClone=orig[N-1].cloneNode(true);
+    firstClone.setAttribute('aria-hidden','true');lastClone.setAttribute('aria-hidden','true');
+    inner.appendChild(lastClone);orig.forEach(function(c){inner.appendChild(c)});inner.appendChild(firstClone);
+    track.appendChild(inner);
+    var cards=Array.from(inner.children),idx=1,step=0,base=0,visible=false,pausedUntil=0,dragging=false,startX=0,dx=0;
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function measure(){var w=cards[0].offsetWidth;step=w+12;base=(track.clientWidth-w)/2-parseFloat(getComputedStyle(inner).paddingLeft||0)}
+    function render(anim){
+      inner.classList.toggle('anim',!!anim&&!reduced);
+      inner.style.transform='translate3d('+(base-idx*step+dx)+'px,0,0)';
+      var real=((idx-1)%N+N)%N;
+      cards.forEach(function(c,n){var on=(n===idx);if(c.classList.contains('active')!==on)c.classList.toggle('active',on)});
     }
+    function go(n){idx=n;render(true)}
+    inner.addEventListener('transitionend',function(e){
+      if(e.propertyName!=='transform')return;
+      if(idx===0){idx=N;render(false)}else if(idx===N+1){idx=1;render(false)}
+    });
+    function pause(){pausedUntil=Date.now()+9000}
+    track.addEventListener('pointerdown',function(e){dragging=true;startX=e.clientX;dx=0;inner.classList.remove('anim');pause();track.setPointerCapture&&track.setPointerCapture(e.pointerId)},{passive:true});
+    track.addEventListener('pointermove',function(e){if(!dragging)return;dx=e.clientX-startX;inner.style.transform='translate3d('+(base-idx*step+dx)+'px,0,0)'},{passive:true});
+    function endDrag(){if(!dragging)return;dragging=false;var t=Math.min(70,step*.18);if(dx<-t)idx++;else if(dx>t)idx--;dx=0;render(true);pause()}
+    track.addEventListener('pointerup',endDrag,{passive:true});
+    track.addEventListener('pointercancel',endDrag,{passive:true});
+    new IntersectionObserver(function(en){visible=en[0].isIntersecting},{threshold:.35}).observe(track);
+    var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){measure();render(false)},120)},{passive:true});
+    measure();render(false);
+    if(!reduced)setInterval(function(){
+      if(!visible||dragging||document.hidden||Date.now()<pausedUntil)return;
+      go(idx+1);
+    },4200);
   }
 })();
 </script>
