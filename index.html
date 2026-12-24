@@ -197,6 +197,35 @@ body{padding-bottom:104px}
 .bar .cta{padding:12px 18px;font-size:15px}
 #topBtn{width:40px;height:40px}
 @media (max-width:380px){.pkg .price b{font-size:32px}.pkg h3{font-size:24px;max-width:calc(100% - 124px)}}
+
+/* ===== v5 QA fixes ===== */
+.pkg{display:block;padding:16px 18px}
+.pkg .badge{margin-bottom:8px}
+.pkg h3{max-width:calc(100% - 34px);font-size:27px}
+.pkg .price{position:static;display:flex;align-items:baseline;gap:8px;margin-top:4px;text-align:start}
+.pkg .price b{font-size:42px;line-height:1.05}
+.pkg .price span{display:inline;margin:0;font-size:13px}
+.pkg ul{margin-top:10px}
+.row{padding:12px 6px}
+.row .p{min-width:78px}
+.pick .check{top:10px;inset-inline-start:auto;inset-inline-end:10px}
+.row .check{top:50%;margin-top:-13px;inset-inline-start:8px;inset-inline-end:auto}
+.row.sel .t{padding-inline-start:32px}
+.tile.big{background:var(--plum2)}
+.tile.big img{transform:scale(1.24);object-position:68% 46%}
+.hero{background:radial-gradient(120% 60% at 85% -20%,rgba(74,26,94,.55) 0%,transparent 55%),radial-gradient(90% 60% at 0% 110%,#3d1450 0%,transparent 55%),linear-gradient(170deg,#200d2e,#150818 70%)}
+.a1{opacity:.32}
+.hero-photo{aspect-ratio:.72}
+.hero-photo img{object-position:44% 4%;transform:scale(1.08)}
+body{padding-bottom:84px}
+footer{padding:32px 20px 10px}
+.bar{padding:8px 10px;gap:10px;min-height:56px}
+.bar .sel-txt{white-space:normal;overflow:visible;text-overflow:clip;font-size:12px;line-height:1.3}
+.bar .sel-txt b{display:block;font-size:14px;white-space:normal;overflow:visible;text-overflow:clip;margin:0}
+.bar .sel-txt span{display:block;margin:0}
+.bar .cta{padding:10px 16px;font-size:14.5px}
+#topBtn{width:36px;height:36px}
+@media (max-width:380px){.pkg .price b{font-size:38px}.pkg h3{font-size:25px;max-width:calc(100% - 32px)}}
 </style>
 </head>
 <body>
@@ -344,7 +373,7 @@ body{padding-bottom:104px}
 
 <div class="bar" id="bar">
   <button id="topBtn" aria-label="رجوع للأعلى"><svg viewBox="0 0 24 24" fill="none"><path d="M5 15l7-7 7 7" stroke="#170a20" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <div class="sel-txt"><b id="selName">احجزي موعدج بضغطة</b><span id="selPrice">اختاري باقة أو خدمة، أو احجزي مباشرة</span></div>
+  <div class="sel-txt"><b id="selName">اختاري خدمة</b><span id="selPrice">أو احجزي مباشرة</span></div>
   <a class="cta wa" href="#" target="_blank" rel="noopener">واتساب</a>
 </div>
 <script>
@@ -359,8 +388,8 @@ function waLink(){
 }
 function refresh(){
   document.querySelectorAll('.wa').forEach(function(a){a.href=waLink()});
-  document.getElementById('selName').textContent=sel?sel.name:'احجزي موعدج بضغطة';
-  document.getElementById('selPrice').textContent=sel?('السعر المعلن: '+sel.price+' — اضغطي واتساب للإرسال'):'اختاري باقة أو خدمة، أو احجزي مباشرة';
+  document.getElementById('selName').textContent=sel?sel.name:'اختاري خدمة';
+  document.getElementById('selPrice').textContent=sel?sel.price:'أو احجزي مباشرة';
 }
 document.querySelectorAll('.pick').forEach(function(el){
   el.addEventListener('click',function(){
