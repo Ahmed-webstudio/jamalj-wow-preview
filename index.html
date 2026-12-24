@@ -606,6 +606,23 @@ body{padding-bottom:0}
 /* selected price gets one soft editorial sheen, no pulsing */
 .pick.sel .price,.pick.sel .p{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 8px 20px rgba(185,106,91,.12)}
 @media (prefers-reduced-motion:reduce){.slide-meta span,.rev-card,.rev-progress i{transition:none}.rev-card{transform:none}}
+
+/* ===== v25: reviews neater + interactive ===== */
+.reviews{overflow:hidden}
+.rev-track{gap:12px;padding:22px max(8%,18px) 14px;scroll-padding-inline:max(8%,18px);scroll-behavior:smooth;overscroll-behavior-x:contain;cursor:grab}
+.rev-track:active{cursor:grabbing}
+.rev-card{flex-basis:84%;min-height:196px;padding:20px 20px 18px;border-radius:24px;background:linear-gradient(160deg,#fff,#FDF8F3);opacity:.55;transform:scale(.97) translateY(4px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,border-color .45s ease}
+.rev-card.active{opacity:1;transform:none;border-color:rgba(185,106,91,.35);box-shadow:0 20px 42px rgba(92,42,58,.13)}
+.rev-card .qmark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blush);font-size:30px;line-height:1;padding-top:12px}
+.rev-card blockquote{margin-top:14px;font-size:15px;line-height:1.9;text-wrap:pretty}
+.rev-card figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.rev-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+.rev-dots{display:flex;align-items:center;gap:2px}
+.rev-dots button{width:30px;height:30px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rev-dots button i{display:block;width:7px;height:7px;border-radius:99px;background:var(--blush2);transition:width .35s ease,background .35s ease}
+.rev-dots button.on i{width:22px;background:linear-gradient(90deg,var(--rose),var(--gold))}
+.rev-count{font-family:'Rubik',sans-serif;font-size:11px;font-weight:700;color:var(--rose-d);font-variant-numeric:tabular-nums;min-width:44px;text-align:left}
+@media (prefers-reduced-motion:reduce){.rev-track{scroll-behavior:auto}.rev-card,.rev-dots button i{transition:none}}
 </style>
 </head>
 <body>
@@ -716,9 +733,9 @@ body{padding-bottom:0}
 
 <section class="reviews reveal" id="reviews">
   <div class="chapter"><span class="rule"></span><span>آراء زبوناتنا</span></div>
-  <h2>كلامهم الجميل يفرحنا</h2>
+  <h2>كلامكم الجميل يفرحنا</h2>
   <div class="rev-track"><figure class="rev-card"><span class="qmark">”</span><blockquote>اليوم اشتغلت تسريحه ومكياج يمكم، شغل ولا اروع مكياج ميس يخبل، وتسريحه صراحه ما اعرف اسم الي اشتغلته الي بس مووو طبيعيه جمال وثباتيه. رجعت ولابسه حجاب ولا تحركت، وهي طبعا كالتلي ما راح تتحرك وصددك تسريحه تخبل. شكد حبيتكم وحبيت تعاملكم</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>قبل شهر جان عرسي مكيجتني وكلها مدحت بمكياجي وتسريحتي حتى عيالي وكرايبهم كالو بعد كل عرايسنة يمهم</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>عاشت الايادي شغلكم جان يموت كولها تسئلني وين مسويه ميكب وين مسويه تسريحه شغلكم ولا غلطه</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>قبل كم يوم سويت مكياجي يمكم يعني من صدك حلو ونضيف وتسريحتي هم طبعاً وكلها سئلتني وين سويتي مكياجج</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>اني كلش أشكركم ماتوقعت هيج اطلع بل حنه وبل عرس حيل فرحت من شفت مكياجي هيج حلو ويجنن كلش أشكركم ونشاءالله بكل عرس يمكم اني</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>والله احلى صالون مكياجكم يخبل وما تتاخرون واسعاركم كلش مناسبة</blockquote><figcaption>زبونة جمالج واو</figcaption></figure><figure class="rev-card"><span class="qmark">”</span><blockquote>حبيبي عاشت ايدكم كلش حلو ومرتب ونظيف الشغل</blockquote><figcaption>زبونة جمالج واو</figcaption></figure></div>
-  <div class="rev-progress" aria-hidden="true"><i id="revProgress"></i></div>
+  <div class="rev-nav"><div class="rev-dots" role="tablist" aria-label="آراء الزبونات"></div><span class="rev-count" id="revCount" dir="ltr">01 / 07</span></div>
   <p class="rev-src">من هايلايت الآراء بحسابنا على إنستغرام</p>
 </section>
 
@@ -854,21 +871,42 @@ refresh();
   new MutationObserver(syncSlide).observe(document.getElementById('slides'),{attributes:true,subtree:true,attributeFilter:['class']});
   syncSlide();
 
-  var track=document.querySelector('.rev-track'),cards=track?track.querySelectorAll('.rev-card'):[],prog=document.getElementById('revProgress');
-  function syncReviews(){
-    if(!track||!cards.length)return;
-    var mid=track.getBoundingClientRect().left+track.clientWidth/2,best=0,dist=1e9;
-    cards.forEach(function(card,n){
-      var r=card.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);
-      if(d<dist){dist=d;best=n}
-    });
-    cards.forEach(function(card,n){card.classList.toggle('active',n===best)});
-    if(prog)prog.style.transform='translateX('+(-best*76)+'%)';
+  var track=document.querySelector('.rev-track'),cards=track?Array.from(track.querySelectorAll('.rev-card')):[],dotsBox=document.querySelector('.rev-dots'),count=document.getElementById('revCount');
+  var cur=0,timer=null,pausedUntil=0,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dots=cards.map(function(_,n){
+    var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','رأي '+(n+1));b.innerHTML='<i></i>';
+    b.addEventListener('click',function(){go(n);pause()});dotsBox.appendChild(b);return b;
+  });
+  function paint(){
+    cards.forEach(function(c,n){c.classList.toggle('active',n===cur)});
+    dots.forEach(function(d,n){d.classList.toggle('on',n===cur);d.setAttribute('aria-selected',n===cur?'true':'false')});
+    if(count)count.textContent=('0'+(cur+1)).slice(-2)+' / '+('0'+cards.length).slice(-2);
   }
-  if(track){
+  function go(n){
+    cur=(n+cards.length)%cards.length;
+    var card=cards[cur];
+    card.scrollIntoView({behavior:reduced?'auto':'smooth',inline:'center',block:'nearest'});
+    paint();
+  }
+  function pause(){pausedUntil=Date.now()+9000}
+  function sync(){
+    var mid=track.getBoundingClientRect().left+track.clientWidth/2,best=0,dist=1e9;
+    cards.forEach(function(card,n){var r=card.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<dist){dist=d;best=n}});
+    if(best!==cur){cur=best;paint()}
+  }
+  if(track&&cards.length){
     var rt=false;
-    track.addEventListener('scroll',function(){if(!rt){rt=true;requestAnimationFrame(function(){syncReviews();rt=false})}},{passive:true});
-    window.addEventListener('resize',syncReviews);syncReviews();
+    track.addEventListener('scroll',function(){if(!rt){rt=true;requestAnimationFrame(function(){sync();rt=false})}},{passive:true});
+    ['touchstart','pointerdown','wheel'].forEach(function(ev){track.addEventListener(ev,pause,{passive:true})});
+    window.addEventListener('resize',function(){go(cur)});
+    paint();
+    if(!reduced){
+      timer=setInterval(function(){
+        var r=track.getBoundingClientRect();
+        if(Date.now()<pausedUntil||document.hidden||r.bottom<0||r.top>window.innerHeight)return;
+        go(cur+1);
+      },4200);
+    }
   }
 })();
 </script>
